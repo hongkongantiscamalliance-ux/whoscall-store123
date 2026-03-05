@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Whoscall 全港商鋪推廣 - 掃碼抽獎</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        .container {
+            max-width: 400px; margin: 0 auto; padding: 20px;
+            background: rgba(255,255,255,0.95); backdrop-filter: blur(10px);
+        }
+        .hero { text-align: center; padding: 40px 20px 30px; }
+        .hero h1 { font-size: 2.5em; background: linear-gradient(45deg, #4CAF50, #8BC34A); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 10px; }
+        .hero p { font-size: 1.1em; color: #666; margin: 5px 0; }
+        .subtitle { font-weight: 600; color: #4CAF50; font-size: 1.2em; }
+        .store-box { background: linear-gradient(135deg, #4CAF50, #45a049); color: white; padding: 25px; text-align: center; border-radius: 20px; margin: 20px 0; }
+        .store-box h2 { font-size: 1.4em; margin-bottom: 15px; }
+        .store-id { font-size: 1.3em; font-weight: bold; }
+        .steps { margin: 30px 0; }
+        .steps h2 { text-align: center; color: #333; margin-bottom: 25px; font-size: 1.5em; }
+        .step { display: flex; align-items: center; background: white; padding: 20px; margin-bottom: 15px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); }
+        .step-num { background: linear-gradient(135deg, #4CAF50, #8BC34A); color: white; width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5em; font-weight: bold; margin-right: 20px; }
+        .step p { font-size: 1.1em; line-height: 1.4; }
+        .qr-section { text-align: center; padding: 30px 20px; background: linear-gradient(135deg, #f8f9fa, #e9ecef); border-radius: 25px; margin: 30px 0; }
+        .qr-section h2 { color: #333; margin-bottom: 20px; font-size: 1.5em; }
+        .qr-container { display: flex; justify-content: center; }
+        .qr-box { background: white; padding: 25px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+        .qr-placeholder { width: 180px; height: 180px; margin: 0 auto 15px; border: 4px solid #4CAF50; border-radius: 15px; display: flex; align-items: center; justify-content: center; background: #f8f9fa; }
+        .qr-svg { width: 120px; height: 120px; }
+        .qr-box p { color: #666; font-size: 1.1em; }
+        .prizes { margin: 30px 0; }
+        .prizes h2 { text-align: center; color: #333; margin-bottom: 25px; font-size: 1.5em; }
+        .prize-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px; }
+        .prize-item { background: white; padding: 20px 10px; text-align: center; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); transition: transform 0.3s; }
+        .prize-item:hover { transform: translateY(-5px); }
+        .prize-icon { font-size: 2.5em; margin-bottom: 10px; }
+        .prize-item h3 { color: #333; margin-bottom: 5px; font-size: 1.1em; }
+        .prize-item p { color: #4CAF50; font-weight: bold; font-size: 1.2em; }
+        .cta { text-align: center; padding: 40px 20px; background: linear-gradient(135deg, #4CAF50, #45a049); color: white; border-radius: 25px; margin: 30px 0; }
+        .cta h2 { font-size: 1.8em; margin-bottom: 25px; }
+        .btn-group { display: flex; flex-direction: column; gap: 15px; }
+        .btn-primary, .btn-secondary { display: block; padding: 18px 30px; text-decoration: none; border-radius: 50px; font-size: 1.2em; font-weight: 600; transition: all 0.3s; }
+        .btn-primary { background: white; color: #4CAF50; box-shadow: 0 8px 25px rgba(255,255,255,0.3); }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 35px rgba(255,255,255,0.4); }
+        .btn-secondary { background: rgba(255,255,255,0.2); color: white; border: 2px solid rgba(255,255,255,0.4); backdrop-filter: blur(10px); }
+        .btn-secondary:hover { background: rgba(255,255,255,0.3); transform: translateY(-2px); }
+        footer { text-align: center; padding: 20px; color: #888; font-size: 0.9em; }
+        @media (max-width: 480px) {
+            .container { padding: 15px; margin: 10px; }
+            .hero h1 { font-size: 2.2em; }
+            .prize-grid { grid-template-columns: 1fr; }
+            .qr-placeholder { width: 160px; height: 160px; }
+            .qr-svg { width: 100px; height: 100px; }
+        }
+        .store-id { animation: pulse 2s infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="hero">
+            <h1>🛡️ Whoscall</h1>
+            <p>全港商鋪推廣計劃</p>
+            <p class="subtitle">一掃即抽！進階版1個月免費</p>
+        </header>
+        
+        <!-- 店舖專屬ID -->
+        <div class="store-box">
+            <h2>📍 本店專屬推廣頁</h2>
+            <div class="store-id" id="storeDisplay">STORE-001</div>
+        </div>
+
+        <!-- 活動流程 -->
+        <section class="steps">
+            <h2>🎯 參加步驟</h2>
+            <div class="step">
+                <span class="step-num">1</span>
+                <p>掃描店內QR Code進入此專屬頁面</p>
+            </div>
+            <div class="step">
+                <span class="step-num">2</span>
+                <p>點擊下載Whoscall App（iOS/Android）</p>
+            </div>
+            <div class="step">
+                <span class="step-num">3</span>
+                <p>開啟App掃描此頁面QR Code</p>
+            </div>
+            <div class="step">
+                <span class="step-num">4</span>
+                <p>自動登記抽獎！即贏進階版1個月</p>
+            </div>
+        </section>
+
+        <!-- QR Code掃描區 -->
+        <section class="qr-section">
+            <h2>📱 立即掃描登記抽獎</h2>
+            <div class="qr-container">
+                <div class="qr-box">
+                    <div class="qr-placeholder">
+                        <svg viewBox="0 0 100 100" class="qr-svg">
+                            <rect x="10" y="10" width="80" height="80" rx="8" fill="#fff" stroke="#ddd" stroke-width="2"/>
+                            <rect x="20" y="20" width="15" height="15" fill="#000"/>
+                            <rect x="65" y="20" width="15" height="15" fill="#000"/>
+                            <rect x="20" y="65" width="15" height="15" fill="#000"/>
+                            <rect x="20" y="20" width="60" height="60" fill="none" stroke="#4CAF50" stroke-width="3"/>
+                            <text x="50" y="95" text-anchor="middle" font-size="12" fill="#666">QR Code</text>
+                        </svg>
+                    </div>
+                    <p>用Whoscall App掃描</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 獎品展示 -->
+        <section class="prizes">
+            <h2>🎁 抽獎獎品</h2>
+            <div class="prize-grid">
+                <div class="prize-item">
+                    <div class="prize-icon">🏆</div>
+                    <h3>進階版1個月</h3>
+                    <p>價值HK$48</p>
+                </div>
+                <div class="prize-item">
+                    <div class="prize-icon">🥈</div>
+                    <h3>進階版3個月</h3>
+                    <p>價值HK$128</p>
+                </div>
+                <div class="prize-item">
+                    <div class="prize-icon">🥉</div>
+                    <h3>進階版1年</h3>
+                    <p>價值HK$468</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 行動呼籲 -->
+        <section class="cta">
+            <h2>立即行動！</h2>
+            <div class="btn-group">
+                <a href="#" class="btn-primary">📱 下載Whoscall</a>
+                <a href="#" class="btn-secondary">🔗 App商店連結</a>
+            </div>
+        </section>
+
+        <footer>
+            <p>© 2026 Whoscall 全港商鋪推廣計劃</p>
+        </footer>
+    </div>
+</body>
+</html>
